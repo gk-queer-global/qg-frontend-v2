@@ -1,6 +1,6 @@
 import React, { ComponentProps } from 'react';
 
-import { Story } from '@storybook/react';
+import type { StoryFn } from '@storybook/react';
 import AboutComponent from '../components/about/About';
 
 export default {
@@ -8,7 +8,7 @@ export default {
     component: AboutComponent,
 };
 
-const Template: Story<ComponentProps <typeof AboutComponent>> = (args) => (
+const Template: StoryFn<ComponentProps<typeof AboutComponent>> = (args) => (
     <AboutComponent {...args} />
 );
 
