@@ -1,6 +1,6 @@
 import React, { ComponentProps } from 'react';
 
-import { Story } from '@storybook/react';
+import type { StoryFn } from '@storybook/react';
 import HomepageContents2 from '../components/homepageContents2/HomepageContents2';
 
 export default {
@@ -8,7 +8,7 @@ export default {
   component: HomepageContents2,
 };
 
-const Template: Story<ComponentProps<typeof HomepageContents2>> = (args) => (
+const Template: StoryFn<ComponentProps<typeof HomepageContents2>> = (args) => (
   <HomepageContents2 {...args} />
 );
 

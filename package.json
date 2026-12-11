@@ -28,8 +28,8 @@
     "test:a11y": "CI=true react-scripts test --testPathPattern=accessibility --runInBand",
     "postinstall": "playwright install chromium",
     "eject": "react-scripts eject",
-    "storybook": "start-storybook -p 6006 -s public",
-    "build-storybook": "build-storybook -s public"
+    "storybook": "storybook dev -p 6006",
+    "build-storybook": "storybook build"
   },
   "eslintConfig": {
     "extends": [
@@ -61,12 +61,14 @@
   },
   "devDependencies": {
     "@axe-core/playwright": "^4.14.0",
-    "@storybook/addon-actions": "^6.3.12",
-    "@storybook/addon-essentials": "^6.3.12",
-    "@storybook/addon-links": "^6.3.12",
-    "@storybook/node-logger": "^6.3.12",
-    "@storybook/preset-create-react-app": "^4.1.2",
-    "@storybook/react": "^6.3.12",
+    "@storybook/addon-essentials": "^8.6.19",
+    "@storybook/addon-links": "^8.6.19",
+    "@storybook/blocks": "^8.6.19",
+    "@storybook/preset-create-react-app": "^8.6.19",
+    "@storybook/react": "^8.6.19",
+    "@storybook/react-webpack5": "^8.6.19",
+    "@storybook/test": "^8.6.19",
+    "storybook": "^8.6.19",
     "@testing-library/jest-dom": "^5.14.1",
     "@testing-library/react": "^11.2.7",
     "@testing-library/user-event": "^12.8.3",
