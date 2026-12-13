@@ -17,9 +17,9 @@
     "web-vitals": "^1.1.2"
   },
   "scripts": {
-    "lint": "eslint src/components/** src/App.t* src/logging/**",
-    "lint:fix": "eslint src/components/** src/App.t* src/logging/** --fix",
-    "lint:quiet": "eslint src/components/** src/App.t* src/logging/** --quiet",
+    "lint": "eslint src/components/** src/features/** src/App.t* src/logging/**",
+    "lint:fix": "eslint src/components/** src/features/** src/App.t* src/logging/** --fix",
+    "lint:quiet": "eslint src/components/** src/features/** src/App.t* src/logging/** --quiet",
     "start": "react-scripts start",
     "build": "react-scripts build",
     "test": "react-scripts test",

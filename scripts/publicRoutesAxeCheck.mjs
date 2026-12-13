@@ -24,6 +24,9 @@ const PUBLIC_ROUTES = [
   '/blog',
   '/add-resource',
   '/search',
+  '/resources',
+  '/resources/new',
+  '/admin/resources',
 ];
 
 const VIEWPORTS = [
