@@ -24,7 +24,7 @@
     "build": "react-scripts build",
     "test": "react-scripts test",
     "test:ci": "CI=true react-scripts test --watchAll=false --testPathIgnorePatterns=publicRoutesAxe && CI=true react-scripts test --watchAll=false --testTimeout=120000 --runInBand --testPathPattern=publicRoutesAxe",
-    "test:gate": "node --test tests/middleware.test.mjs tests/verify-staging-gate.test.mjs",
+    "test:gate": "node --test tests/middleware.test.mjs tests/verify-staging-gate.test.mjs tests/react-refresh-single-version.test.mjs",
     "test:a11y": "CI=true react-scripts test --testPathPattern=accessibility --runInBand",
     "postinstall": "playwright install chromium",
     "eject": "react-scripts eject",
@@ -94,6 +94,7 @@
     "node": ">=20"
   },
   "overrides": {
-    "tar": "npm:empty-npm-package@1.0.0"
+    "tar": "npm:empty-npm-package@1.0.0",
+    "react-refresh": "0.11.0"
   }
 }
