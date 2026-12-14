@@ -13,6 +13,8 @@ npm start
 
 Create React App with React 17 and `react-scripts` 5. Use Node 20 or newer (`engines` in package.json; CI runs on Node 20 and 22).
 
+`package.json` pins `react-refresh` to `0.11.0` under `overrides`. Without it, Storybook's refresh plugin hoists a newer copy, and `npm start` fails with "Module not found ... falls outside of the project src/ directory". `npm run test:gate` checks that only one copy is installed. Remove the override only together with the move off Create React App.
+
 ## Status
 
 | Route | State |
