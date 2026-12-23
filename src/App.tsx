@@ -12,6 +12,7 @@ import TopNav from "./components/common/topnav/TopNav";
 import Footer from './components/common/footer/Footer';
 import SkipLink from './components/common/skip-link/SkipLink';
 import { PageMain } from './components/common/page-main/PageMain.css';
+import { RESOURCE_ROUTES, ResourceServicesProvider } from './features/resources';
 
 export const AppRoutes: React.FC = () => (
   <PageMain id="main-content" tabIndex={-1}>
@@ -24,6 +25,9 @@ export const AppRoutes: React.FC = () => (
       <Route path="/add-resource" component={AddResource} />
       <Route path="/search" component={Search} />
       <Route path="/logout" component={Logout} />
+      {RESOURCE_ROUTES.map(({ path, component }) => (
+        <Route key={path} path={path} exact component={component} />
+      ))}
     </Switch>
   </PageMain>
 );
@@ -38,7 +42,9 @@ const App: React.FC = () => {
 			<TopNav />
 
 			<Router>
-				<AppRoutes />
+				<ResourceServicesProvider>
+					<AppRoutes />
+				</ResourceServicesProvider>
 			</Router>
 
 			<Footer />
