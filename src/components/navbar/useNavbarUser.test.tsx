@@ -1,5 +1,6 @@
 import React from "react";
 import { render, screen, waitFor } from "@testing-library/react";
+import { afterEach, describe, expect, it, vi } from "vitest";
 import { useNavbarUser } from "./useNavbarUser";
 
 function NavbarUserProbe(): JSX.Element {
@@ -14,11 +15,11 @@ function NavbarUserProbe(): JSX.Element {
 
 describe("useNavbarUser", () => {
 	afterEach(() => {
-		jest.restoreAllMocks();
+		vi.restoreAllMocks();
 	});
 
 	it("applies session fields after a successful fetch", async () => {
-		jest.spyOn(global, "fetch").mockResolvedValue({
+		vi.spyOn(globalThis, "fetch").mockResolvedValue({
 			ok: true,
 			status: 200,
 			json: async () => ({
