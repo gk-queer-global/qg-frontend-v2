@@ -21,7 +21,7 @@
     "lint:fix": "eslint src/components/** src/App.t* src/logging/** --fix",
     "lint:quiet": "eslint src/components/** src/App.t* src/logging/** --quiet",
     "start": "vite",
-    "build": "vite build",
+    "build": "tsc --noEmit && vite build",
     "test": "vitest",
     "test:ci": "CI=true vitest run --exclude '**/publicRoutesAxe.test.ts' && CI=true vitest run --testTimeout=120000 --pool=forks --maxWorkers=1 src/accessibility/publicRoutesAxe.test.ts",
     "test:gate": "node --test tests/middleware.test.mjs tests/verify-staging-gate.test.mjs",
