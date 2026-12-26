@@ -1,41 +1,41 @@
 import React from "react";
 import { fireEvent, render, screen, waitFor } from "@testing-library/react";
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import Navbar from "./Navbar";
 import {
 	MOBILE_NAV_SIDEBAR_ID,
 	MOBILE_NAV_TRIGGER_LABEL,
 } from "./navIds";
-import {
-	captureUnexpectedError,
-	logStructured,
-} from "../../logging";
 import "bootstrap/dist/js/bootstrap";
 
-jest.mock("../../logging", () => ({
-	logStructured: jest.fn(),
-	captureUnexpectedError: jest.fn(),
-	initSentry: jest.fn(),
-	isSentryEnabled: jest.fn(() => false),
+const {
+	mockLogStructured,
+	mockCaptureUnexpectedError,
+} = vi.hoisted(() => ({
+	mockLogStructured: vi.fn(),
+	mockCaptureUnexpectedError: vi.fn(),
+}));
+
+vi.mock("../../logging", () => ({
+	logStructured: mockLogStructured,
+	captureUnexpectedError: mockCaptureUnexpectedError,
+	initSentry: vi.fn(),
+	isSentryEnabled: vi.fn(() => false),
 }));
 
 const DEFAULT_PROFILE_THUMB =
 	"https://external-content.duckduckgo.com/iu/?u=https%3A%2F%2Fcdn4.iconfinder.com%2Fdata%2Ficons%2Flove-wins%2F500%2FRainbow_Military-512.png&f=1&nofb=1";
 
-const mockedLogStructured = logStructured as jest.MockedFunction<
-	typeof logStructured
->;
-const mockedCaptureUnexpectedError =
-	captureUnexpectedError as jest.MockedFunction<typeof captureUnexpectedError>;
+const mockedLogStructured = mockLogStructured;
+const mockedCaptureUnexpectedError = mockCaptureUnexpectedError;
 
 const mockUserResponse = {
 	profileThumbnail: "",
 	messages: 0,
 };
 
-function mockUserFetch(
-	implementation: typeof fetch,
-): jest.SpyInstance {
-	return jest.spyOn(global, "fetch").mockImplementation(implementation);
+function mockUserFetch(implementation: typeof fetch) {
+	return vi.spyOn(globalThis, "fetch").mockImplementation(implementation);
 }
 
 /**
@@ -53,11 +53,11 @@ function activateMenuTriggerWithKey(trigger: HTMLElement, key: "Enter" | " "): v
 
 describe("Navbar Component", () => {
 	beforeEach(() => {
-		jest.clearAllMocks();
+		vi.clearAllMocks();
 	});
 
 	afterEach(() => {
-		jest.restoreAllMocks();
+		vi.restoreAllMocks();
 	});
 
 	it("shows signed-out profile state when /user returns 404", async () => {
@@ -150,16 +150,16 @@ describe("Navbar Component", () => {
 
 describe("Navbar mobile navigation accessibility", () => {
 	beforeEach(() => {
-		global.fetch = jest.fn(() =>
+		global.fetch = vi.fn(() =>
 			Promise.resolve({
 				ok: true,
 				json: async () => mockUserResponse,
-			})
-		) as jest.Mock;
+			}),
+		) as unknown as typeof fetch;
 	});
 
 	afterEach(() => {
-		jest.restoreAllMocks();
+		vi.restoreAllMocks();
 		document.body.innerHTML = "";
 	});
 

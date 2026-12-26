@@ -11,7 +11,7 @@ npm install
 npm start
 ```
 
-Create React App with React 17 and `react-scripts` 5. Use Node 20 or newer (`engines` in package.json; CI runs on Node 20 and 22).
+React 17 with Vite for local dev and production builds. Use Node 20 or newer (`engines` in package.json; CI runs on Node 20 and 22).
 
 ## Status
 

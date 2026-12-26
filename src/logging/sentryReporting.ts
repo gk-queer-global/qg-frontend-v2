@@ -29,7 +29,7 @@ function sanitizeContext(
 }
 
 export function isSentryEnabled(): boolean {
-	const dsn = process.env.REACT_APP_SENTRY_DSN;
+	const dsn = import.meta.env.REACT_APP_SENTRY_DSN;
 	return typeof dsn === "string" && dsn.trim().length > 0;
 }
 
@@ -39,7 +39,7 @@ export function initSentry(): void {
 	}
 
 	Sentry.init({
-		dsn: process.env.REACT_APP_SENTRY_DSN,
+		dsn: import.meta.env.REACT_APP_SENTRY_DSN,
 		enabled: true,
 		sendDefaultPii: false,
 	});
