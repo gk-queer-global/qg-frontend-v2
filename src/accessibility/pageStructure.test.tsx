@@ -10,7 +10,7 @@ const mockUserFetch = (): void => {
       ok: true,
       json: async () => ({ profileThumbnail: '', messages: 0 }),
     })
-  ) as jest.Mock;
+  ) as unknown as typeof fetch;
 };
 
 const routedPages: { path: string; heading: RegExp }[] = [
